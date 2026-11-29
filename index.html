@@ -75,6 +75,107 @@
             clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
         }
 
+        /* Consola de lanzamiento (hero) */
+        .launch-console {
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 18% -10%, rgba(0, 243, 255, 0.16), transparent 55%),
+                radial-gradient(circle at 88% 115%, rgba(255, 0, 127, 0.16), transparent 55%),
+                linear-gradient(135deg, rgba(10, 13, 28, 0.96), rgba(5, 6, 14, 0.96));
+            border: 1px solid rgba(0, 243, 255, 0.28);
+            box-shadow: 0 18px 60px rgba(0, 0, 0, 0.55), inset 0 0 40px rgba(0, 243, 255, 0.04);
+            clip-path: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px);
+        }
+
+        .launch-console::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+            background-size: 34px 34px;
+            -webkit-mask-image: linear-gradient(to bottom, black, transparent 85%);
+            mask-image: linear-gradient(to bottom, black, transparent 85%);
+            pointer-events: none;
+        }
+
+        .cd-unit {
+            position: relative;
+            padding: 0.85rem 0.35rem 0.95rem;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            background: rgba(2, 4, 12, 0.55);
+        }
+
+        .cd-unit:not(:last-child)::after {
+            content: "";
+            position: absolute;
+            right: -9px;
+            top: 28%;
+            height: 44%;
+            width: 1px;
+            background: linear-gradient(transparent, rgba(0, 243, 255, 0.55), transparent);
+        }
+
+        .cd-value {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(1.9rem, 6vw, 3.1rem);
+            font-weight: 900;
+            line-height: 1;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: 0.04em;
+            color: #fff;
+        }
+
+        .cd-label {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.6rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: rgba(0, 243, 255, 0.75);
+            margin-top: 0.45rem;
+        }
+
+        .cd-unit:nth-child(n+3) .cd-value {
+            text-shadow: 0 0 18px rgba(255, 0, 127, 0.55);
+        }
+
+        .cd-unit:nth-child(n+3) .cd-label {
+            color: rgba(255, 0, 127, 0.85);
+        }
+
+        .launch-progress-track {
+            height: 3px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .launch-progress-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: inherit;
+            background: linear-gradient(90deg, #00f3ff, #ff007f);
+            box-shadow: 0 0 14px rgba(0, 243, 255, 0.7);
+            transition: width 0.6s ease;
+        }
+
+        .status-pulse {
+            width: 7px;
+            height: 7px;
+            border-radius: 999px;
+            background: #22d3ee;
+            box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.16), 0 0 14px rgba(34, 211, 238, 0.9);
+            animation: statusPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes statusPulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(0.8); opacity: 0.65; }
+        }
+
         ::-webkit-scrollbar {
             width: 6px;
         }
@@ -131,16 +232,16 @@
         };
 
         const LAUNCH_CONFIG = {
-            RELEASE_DATE: "2026-12-13T00:00:00",
-            LABEL_TEXT: "Domingo 13 de Diciembre de 2026",
-            PHASE_BADGE: "PRÓXIMO LANZAMIENTO OFICIAL • PC Y ANDROID"
+            RELEASE_DATE: "2026-12-13T17:00:00Z",
+            LABEL_TEXT: "13 DICIEMBRE 2026 · 17:00 UTC",
+            PHASE_BADGE: "DESCARGAS ABIERTAS AHORA • ONLINE 13 DIC"
         };
 
         const DOWNLOAD_LINKS = {
-            android_apk: "#descargas",
-            pc_linux: "#descargas",
-            pc_windows: "#descargas",
-            version: "LANZAMIENTO 13 DE DICIEMBRE • PC & ANDROID"
+            android_apk: "https://cyberdash-15m.vercel.app/downloads/CyberDash-NeonOverdrive-v1.0.0-android.apk",
+            pc_linux: "https://cyberdash-15m.vercel.app/downloads/CyberDash-NeonOverdrive-v1.0.0-linux-x86_64",
+            pc_windows: "https://cyberdash-15m.vercel.app/downloads/CyberDash-NeonOverdrive-v1.0.0-win64.exe",
+            version: "v1.0.0 • DESCARGAS ABIERTAS YA • ONLINE 13 DIC 17:00 UTC"
         };
 
         // Debe coincidir con CyberDash/supabase_config.json.
@@ -224,36 +325,65 @@
                 Domina una autopista cibernética de <span class="text-cyan-300 font-bold">5 carriles</span> a máxima velocidad. Esquiva obstáculos de neón, desbloquea las <span class="text-pink-400 font-bold">5 naves</span>, potencia tu arsenal y desafía al <span class="text-yellow-300 font-bold">Acorazado Omega</span> con guardado en la nube para PC y Android.
             </p>
 
-            <!-- Cuenta atrás en tiempo real -->
-            <div class="glass-panel neon-border-pink panel-cut p-6 sm:p-8 w-full max-w-2xl mb-9">
-                <div class="text-xs font-orbitron font-bold tracking-widest text-pink-400 uppercase mb-1">
-                    ESTRENO OFICIAL PROGRAMADO
-                </div>
-                <div id="release-date-label" class="font-orbitron text-sm sm:text-base font-bold text-cyan-300 mb-5">
-                    Domingo 13 de Diciembre de 2026
+            <!-- Consola de lanzamiento: descargas abiertas, online el 13 dic -->
+            <div class="launch-console w-full max-w-2xl mb-9 px-5 py-6 sm:px-8 sm:py-7">
+                <div class="relative z-10 flex flex-wrap items-center justify-center gap-2 font-orbitron text-[10px] sm:text-xs tracking-widest uppercase">
+                    <span class="status-pulse shrink-0"></span>
+                    <span id="console-kicker" class="text-cyan-300 font-bold">DESCARGAS ABIERTAS AHORA</span>
+                    <span class="text-white/20 mx-1 hidden sm:inline">/</span>
+                    <span id="console-version" class="text-white/55">v1.0.0</span>
                 </div>
 
-                <div class="grid grid-cols-4 gap-2.5 sm:gap-4">
-                    <div class="bg-black/65 border border-cyan-500/30 rounded-2xl py-3.5 sm:py-5 px-2">
-                        <div id="cd-days" class="font-orbitron text-2xl sm:text-4xl font-black text-white neon-text-cyan">00</div>
-                        <div class="text-[10px] sm:text-xs font-orbitron uppercase tracking-wider text-cyan-400 mt-1">Días</div>
+                <div class="relative z-10 mt-5 text-center">
+                    <div class="font-orbitron text-[10px] sm:text-xs font-bold tracking-[0.28em] text-pink-400 uppercase mb-2">
+                        CUENTA ATRÁS PARA EL ONLINE
                     </div>
-                    <div class="bg-black/65 border border-cyan-500/30 rounded-2xl py-3.5 sm:py-5 px-2">
-                        <div id="cd-hours" class="font-orbitron text-2xl sm:text-4xl font-black text-white neon-text-cyan">00</div>
-                        <div class="text-[10px] sm:text-xs font-orbitron uppercase tracking-wider text-cyan-400 mt-1">Horas</div>
-                    </div>
-                    <div class="bg-black/65 border border-pink-500/30 rounded-2xl py-3.5 sm:py-5 px-2">
-                        <div id="cd-minutes" class="font-orbitron text-2xl sm:text-4xl font-black text-white neon-text-pink">00</div>
-                        <div class="text-[10px] sm:text-xs font-orbitron uppercase tracking-wider text-pink-400 mt-1">Minutos</div>
-                    </div>
-                    <div class="bg-black/65 border border-pink-500/30 rounded-2xl py-3.5 sm:py-5 px-2">
-                        <div id="cd-seconds" class="font-orbitron text-2xl sm:text-4xl font-black text-white neon-text-pink">00</div>
-                        <div class="text-[10px] sm:text-xs font-orbitron uppercase tracking-wider text-pink-400 mt-1">Segundos</div>
+                    <div id="release-date-label" class="font-orbitron text-xs sm:text-sm font-bold text-cyan-300 mb-5">
+                        13 DICIEMBRE 2026 · 17:00 UTC
                     </div>
                 </div>
 
-                <div id="countdown-live-banner" class="hidden mt-4 py-2.5 px-4 rounded-xl bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 font-orbitron text-xs font-bold">
+                <div class="relative z-10 grid grid-cols-4 gap-3 sm:gap-5">
+                    <div class="cd-unit text-center">
+                        <div id="cd-days" class="cd-value">00</div>
+                        <div class="cd-label">Días</div>
+                    </div>
+                    <div class="cd-unit text-center">
+                        <div id="cd-hours" class="cd-value">00</div>
+                        <div class="cd-label">Horas</div>
+                    </div>
+                    <div class="cd-unit text-center">
+                        <div id="cd-minutes" class="cd-value">00</div>
+                        <div class="cd-label">Minutos</div>
+                    </div>
+                    <div class="cd-unit text-center">
+                        <div id="cd-seconds" class="cd-value">00</div>
+                        <div class="cd-label">Segundos</div>
+                    </div>
+                </div>
+
+                <div class="relative z-10 mt-6 launch-progress-track">
+                    <div id="launch-progress" class="launch-progress-fill"></div>
+                </div>
+
+                <p id="countdown-subline" class="relative z-10 mt-4 text-xs sm:text-sm text-gray-300 leading-relaxed">
+                    Ya puedes descargar e instalar el juego. Los servidores y el guardado en la nube se activan el 13 de diciembre a las 17:00 UTC.
+                </p>
+
+                <div id="countdown-live-banner" class="hidden relative z-10 mt-4 py-2.5 px-4 rounded-xl bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 font-orbitron text-xs font-bold">
                     ¡CYBERDASH: NEON OVERDRIVE YA ESTÁ DISPONIBLE!
+                </div>
+
+                <div class="relative z-10 mt-5 flex flex-wrap items-center justify-center gap-2">
+                    <a id="hero-download-android" href="#descargas" class="btn-cyber px-4 py-2.5 bg-cyan-500/15 border border-cyan-400/40 text-cyan-300 font-orbitron font-bold text-[10px] tracking-wider flex items-center gap-2">
+                        <i class="ph-fill ph-android-logo text-base"></i> APK ANDROID
+                    </a>
+                    <a id="hero-download-windows" href="#descargas" class="btn-cyber px-4 py-2.5 bg-yellow-400/15 border border-yellow-400/40 text-yellow-300 font-orbitron font-bold text-[10px] tracking-wider flex items-center gap-2">
+                        <i class="ph-fill ph-windows-logo text-base"></i> WINDOWS .EXE
+                    </a>
+                    <a id="hero-download-linux" href="#descargas" class="btn-cyber px-4 py-2.5 bg-pink-500/15 border border-pink-400/40 text-pink-300 font-orbitron font-bold text-[10px] tracking-wider flex items-center gap-2">
+                        <i class="ph-fill ph-linux-logo text-base"></i> LINUX
+                    </a>
                 </div>
             </div>
 
@@ -500,9 +630,10 @@
         <!-- ===================================================== -->
         <section id="descargas" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-t border-white/10">
             <div class="text-center mb-10">
-                <span class="text-xs font-orbitron font-bold tracking-widest text-yellow-400 uppercase">Estreno Domingo 13 de Diciembre</span>
+                <span class="text-xs font-orbitron font-bold tracking-widest text-emerald-400 uppercase">DISPONIBLES AHORA • v1.0.0</span>
                 <h2 class="font-orbitron text-3xl sm:text-4xl font-black text-white mt-1">DESCARGAS Y CONTROLES</h2>
-                <p id="build-version-label" class="text-sm text-cyan-400 font-orbitron mt-2">LANZAMIENTO 13 DE DICIEMBRE • PC & ANDROID</p>
+                <p id="build-version-label" class="text-sm text-cyan-400 font-orbitron mt-2">DESCARGAS ABIERTAS YA • ONLINE 13 DIC 17:00 UTC</p>
+                <p class="text-xs text-gray-400 mt-2 max-w-2xl mx-auto">Instala ya la build final en tu dispositivo. El acceso a servidores y al guardado en la nube se habilita el 13 de diciembre a las 17:00 UTC.</p>
             </div>
 
             <!-- Tarjetas de Plataformas -->
@@ -515,8 +646,8 @@
                         <h3 class="font-orbitron text-xl font-bold text-white">Android (APK)</h3>
                         <p class="text-sm text-gray-400 mt-2">Pensado para control táctil directo, respuesta inmediata en 5 carriles y guardado sincronizado en la nube.</p>
                     </div>
-                    <a id="link-android" href="#descargas" class="btn-cyber mt-6 py-3.5 bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-orbitron font-bold text-xs tracking-wider text-center flex items-center justify-center gap-2">
-                        <i class="ph-bold ph-calendar-check text-base"></i> DISPONIBLE EL 13 DIC
+                    <a id="link-android" href="#descargas" download class="btn-cyber mt-6 py-3.5 bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-orbitron font-bold text-xs tracking-wider text-center flex items-center justify-center gap-2">
+                        <i class="ph-bold ph-download-simple text-base"></i> DESCARGAR APK · 31 MB
                     </a>
                 </div>
 
@@ -528,8 +659,8 @@
                         <h3 class="font-orbitron text-xl font-bold text-white">PC Linux</h3>
                         <p class="text-sm text-gray-400 mt-2">Ejecución fluida en escritorio con atajos rápidos de teclado y acceso completo al hangar y ranking global.</p>
                     </div>
-                    <a id="link-linux" href="#descargas" class="btn-cyber mt-6 py-3.5 bg-gradient-to-r from-pink-600 to-purple-600 text-white font-orbitron font-bold text-xs tracking-wider text-center flex items-center justify-center gap-2">
-                        <i class="ph-bold ph-calendar-check text-base"></i> DISPONIBLE EL 13 DIC
+                    <a id="link-linux" href="#descargas" download class="btn-cyber mt-6 py-3.5 bg-gradient-to-r from-pink-600 to-purple-600 text-white font-orbitron font-bold text-xs tracking-wider text-center flex items-center justify-center gap-2">
+                        <i class="ph-bold ph-download-simple text-base"></i> DESCARGAR BINARIO · 74 MB
                     </a>
                 </div>
 
@@ -541,8 +672,8 @@
                         <h3 class="font-orbitron text-xl font-bold text-white">PC Windows</h3>
                         <p class="text-sm text-gray-400 mt-2">Experiencia panorámica en PC con sincronización automática de cristales, naves y récords con tu perfil móvil.</p>
                     </div>
-                    <a id="link-windows" href="#descargas" class="btn-cyber mt-6 py-3.5 bg-gradient-to-r from-yellow-400 to-amber-500 text-black font-orbitron font-black text-xs tracking-wider text-center flex items-center justify-center gap-2">
-                        <i class="ph-bold ph-calendar-check text-base"></i> DISPONIBLE EL 13 DIC
+                    <a id="link-windows" href="#descargas" download class="btn-cyber mt-6 py-3.5 bg-gradient-to-r from-yellow-400 to-amber-500 text-black font-orbitron font-black text-xs tracking-wider text-center flex items-center justify-center gap-2">
+                        <i class="ph-bold ph-download-simple text-base"></i> DESCARGAR .EXE · 108 MB
                     </a>
                 </div>
             </div>
@@ -775,23 +906,56 @@
             brandSlot.appendChild(navImg);
         })();
 
-        document.getElementById('link-android').href = DOWNLOAD_LINKS.android_apk;
-        document.getElementById('link-linux').href = DOWNLOAD_LINKS.pc_linux;
-        document.getElementById('link-windows').href = DOWNLOAD_LINKS.pc_windows;
+        ['link-android', 'hero-download-android'].forEach((id) => {
+            document.getElementById(id).href = DOWNLOAD_LINKS.android_apk;
+        });
+        ['link-linux', 'hero-download-linux'].forEach((id) => {
+            document.getElementById(id).href = DOWNLOAD_LINKS.pc_linux;
+        });
+        ['link-windows', 'hero-download-windows'].forEach((id) => {
+            document.getElementById(id).href = DOWNLOAD_LINKS.pc_windows;
+        });
         document.getElementById('build-version-label').textContent = DOWNLOAD_LINKS.version;
         document.getElementById('release-date-label').textContent = LAUNCH_CONFIG.LABEL_TEXT;
         document.getElementById('phase-badge-text').textContent = LAUNCH_CONFIG.PHASE_BADGE;
 
+        // El estado del gate se lee de status.json. Las descargas están abiertas
+        // siempre; servers_open solo controla el acceso a servidores del juego.
+        async function applyLaunchStatus() {
+            let status = null;
+            try {
+                const response = await fetch('/status.json', { cache: 'no-store' });
+                if (response.ok) status = await response.json();
+            } catch (error) {
+                console.warn('No se pudo leer status.json, se usa la configuración local.', error);
+            }
+
+            const serversOpen = status && status.servers_open === true;
+            const version = (status && status.latest_version) || '1.0.0';
+
+            document.getElementById('console-version').textContent = 'v' + version;
+            document.getElementById('phase-badge-text').textContent = serversOpen
+                ? '¡LANZAMIENTO ACTIVO • SERVIDORES ABIERTOS!'
+                : 'DESCARGAS ABIERTAS AHORA • ONLINE 13 DIC';
+
+            document.getElementById('countdown-live-banner').classList.toggle('hidden', !serversOpen);
+            document.getElementById('countdown-subline').textContent = serversOpen
+                ? '¡El juego ya está disponible! Descarga la última versión y conéctate a los servidores.'
+                : 'Ya puedes descargar e instalar el juego. Los servidores y el guardado en la nube se activan el 13 de diciembre a las 17:00 UTC.';
+        }
+
+        applyLaunchStatus();
+
         const targetTimestamp = new Date(LAUNCH_CONFIG.RELEASE_DATE).getTime();
+        const progressStart = new Date('2026-11-01T00:00:00Z').getTime();
 
         function updateCountdown() {
             const diff = targetTimestamp - Date.now();
             if (Number.isNaN(targetTimestamp) || diff <= 0) {
-                document.getElementById('cd-days').textContent = '00';
-                document.getElementById('cd-hours').textContent = '00';
-                document.getElementById('cd-minutes').textContent = '00';
-                document.getElementById('cd-seconds').textContent = '00';
-                document.getElementById('countdown-live-banner').classList.remove('hidden');
+                ['cd-days', 'cd-hours', 'cd-minutes', 'cd-seconds'].forEach((id) => {
+                    document.getElementById(id).textContent = '00';
+                });
+                document.getElementById('launch-progress').style.width = '100%';
                 return;
             }
 
@@ -804,6 +968,11 @@
             document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
             document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
             document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
+
+            const total = targetTimestamp - progressStart;
+            const elapsed = Date.now() - progressStart;
+            const progress = Math.min(100, Math.max(0, (elapsed / total) * 100));
+            document.getElementById('launch-progress').style.width = progress.toFixed(2) + '%';
         }
 
         updateCountdown();
