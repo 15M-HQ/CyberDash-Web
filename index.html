@@ -232,16 +232,16 @@
         };
 
         const LAUNCH_CONFIG = {
-            RELEASE_DATE: "2026-12-13T17:00:00Z",
-            LABEL_TEXT: "13 DICIEMBRE 2026 · 17:00 UTC",
-            PHASE_BADGE: "DESCARGAS ABIERTAS AHORA • ONLINE 13 DIC"
+            RELEASE_DATE: "2026-12-13T00:00:00+01:00",
+            LABEL_TEXT: "13 DICIEMBRE 2026 · 00:00 CET",
+            PHASE_BADGE: "DESCARGAS ABIERTAS AHORA • ONLINE 13 DIC 00:00"
         };
 
         const DOWNLOAD_LINKS = {
             android_apk: "https://cyberdash-15m.vercel.app/downloads/CyberDash-NeonOverdrive-v1.0.0-android.apk",
             pc_linux: "https://cyberdash-15m.vercel.app/downloads/CyberDash-NeonOverdrive-v1.0.0-linux-x86_64",
             pc_windows: "https://cyberdash-15m.vercel.app/downloads/CyberDash-NeonOverdrive-v1.0.0-win64.exe",
-            version: "v1.0.0 • DESCARGAS ABIERTAS YA • ONLINE 13 DIC 17:00 UTC"
+            version: "v1.0.0 • DESCARGAS ABIERTAS YA • ONLINE 13 DIC 00:00 CET"
         };
 
         // Debe coincidir con CyberDash/supabase_config.json.
@@ -339,7 +339,7 @@
                         CUENTA ATRÁS PARA EL ONLINE
                     </div>
                     <div id="release-date-label" class="font-orbitron text-xs sm:text-sm font-bold text-cyan-300 mb-5">
-                        13 DICIEMBRE 2026 · 17:00 UTC
+                        13 DICIEMBRE 2026 · 00:00 CET
                     </div>
                 </div>
 
@@ -367,7 +367,7 @@
                 </div>
 
                 <p id="countdown-subline" class="relative z-10 mt-4 text-xs sm:text-sm text-gray-300 leading-relaxed">
-                    Ya puedes descargar e instalar el juego. Los servidores y el guardado en la nube se activan el 13 de diciembre a las 17:00 UTC.
+                    Ya puedes descargar e instalar el juego. Los servidores y el guardado en la nube se activan el 13 de diciembre a las 00:00 CET.
                 </p>
 
                 <div id="countdown-live-banner" class="hidden relative z-10 mt-4 py-2.5 px-4 rounded-xl bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 font-orbitron text-xs font-bold">
@@ -632,8 +632,8 @@
             <div class="text-center mb-10">
                 <span class="text-xs font-orbitron font-bold tracking-widest text-emerald-400 uppercase">DISPONIBLES AHORA • v1.0.0</span>
                 <h2 class="font-orbitron text-3xl sm:text-4xl font-black text-white mt-1">DESCARGAS Y CONTROLES</h2>
-                <p id="build-version-label" class="text-sm text-cyan-400 font-orbitron mt-2">DESCARGAS ABIERTAS YA • ONLINE 13 DIC 17:00 UTC</p>
-                <p class="text-xs text-gray-400 mt-2 max-w-2xl mx-auto">Instala ya la build final en tu dispositivo. El acceso a servidores y al guardado en la nube se habilita el 13 de diciembre a las 17:00 UTC.</p>
+                <p id="build-version-label" class="text-sm text-cyan-400 font-orbitron mt-2">DESCARGAS ABIERTAS YA • ONLINE 13 DIC 00:00 CET</p>
+                <p class="text-xs text-gray-400 mt-2 max-w-2xl mx-auto">Instala ya la build final en tu dispositivo. El acceso a servidores y al guardado en la nube se habilita el 13 de diciembre a las 00:00 CET.</p>
             </div>
 
             <!-- Tarjetas de Plataformas -->
@@ -941,7 +941,7 @@
             document.getElementById('countdown-live-banner').classList.toggle('hidden', !serversOpen);
             document.getElementById('countdown-subline').textContent = serversOpen
                 ? '¡El juego ya está disponible! Descarga la última versión y conéctate a los servidores.'
-                : 'Ya puedes descargar e instalar el juego. Los servidores y el guardado en la nube se activan el 13 de diciembre a las 17:00 UTC.';
+                : 'Ya puedes descargar e instalar el juego. Los servidores y el guardado en la nube se activan el 13 de diciembre a las 00:00 CET.';
         }
 
         applyLaunchStatus();
