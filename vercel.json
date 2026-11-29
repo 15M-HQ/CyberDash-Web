@@ -1,0 +1,19 @@
+{
+  "redirects": [
+    {
+      "source": "/downloads/CyberDash-NeonOverdrive-v1.0.0-android.apk",
+      "destination": "https://github.com/15M-HQ/CyberDash/releases/download/v1.0.0/CyberDash-NeonOverdrive-v1.0.0-android.apk",
+      "permanent": false
+    },
+    {
+      "source": "/downloads/CyberDash-NeonOverdrive-v1.0.0-win64.exe",
+      "destination": "https://github.com/15M-HQ/CyberDash/releases/download/v1.0.0/CyberDash-NeonOverdrive-v1.0.0-win64.exe",
+      "permanent": false
+    },
+    {
+      "source": "/downloads/CyberDash-NeonOverdrive-v1.0.0-linux-x86_64",
+      "destination": "https://github.com/15M-HQ/CyberDash/releases/download/v1.0.0/CyberDash-NeonOverdrive-v1.0.0-linux-x86_64",
+      "permanent": false
+    }
+  ]
+}

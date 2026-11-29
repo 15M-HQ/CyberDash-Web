@@ -1,0 +1,19 @@
+{
+  "servers_open": false,
+  "launch_timestamp": 1797181200,
+  "message": "GLOBAL LAUNCH: DECEMBER 13, 2026",
+  "latest_version": "1.0.0",
+  "min_version": "1.0.0",
+  "download_urls": {
+    "android": "[https://cyberdash-15m.vercel.app/downloads/CyberDash-NeonOverdrive-v1.0.0-android.apk](https://cyberdash-15m.vercel.app/downloads/CyberDash-NeonOverdrive-v1.0.0-android.apk)",
+    "windows": "[https://cyberdash-15m.vercel.app/downloads/CyberDash-NeonOverdrive-v1.0.0-win64.exe](https://cyberdash-15m.vercel.app/downloads/CyberDash-NeonOverdrive-v1.0.0-win64.exe)",
+    "linux": "[https://cyberdash-15m.vercel.app/downloads/CyberDash-NeonOverdrive-v1.0.0-linux-x86_64](https://cyberdash-15m.vercel.app/downloads/CyberDash-NeonOverdrive-v1.0.0-linux-x86_64)"
+  },
+  "active_event": {
+    "id": "none",
+    "enabled": false,
+    "theme": "default",
+    "crystal_multiplier": 1.0,
+    "banner_text": ""
+  }
+}
