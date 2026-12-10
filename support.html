@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Soporte — CyberDash: Neon Overdrive</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <style>body{background:#05050a;color:#fff;font-family:'Rajdhani',sans-serif}.font-orbitron{font-family:'Orbitron',sans-serif}.glass-panel{background:rgba(10,12,24,.86);backdrop-filter:blur(14px)}.panel-cut{clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px)}</style>
+</head>
+<body class="min-h-screen">
+  <header class="sticky top-0 z-40 border-b border-cyan-500/20 bg-[#05050a]/90 backdrop-blur-md"><div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-4"><a href="index.html" class="font-orbitron font-black text-lg text-white">CYBER<span class="text-pink-500">DASH</span></a><nav class="hidden md:flex gap-5 text-xs font-orbitron font-bold tracking-wider text-gray-200"><a href="index.html" class="hover:text-cyan-300">INICIO</a><a href="install.html" class="hover:text-cyan-300">INSTALACIÓN</a><a href="guide.html" class="hover:text-cyan-300">GUÍA</a><a href="support.html" class="text-cyan-300">SOPORTE</a></nav></div></header>
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-12">
+    <span class="text-xs font-orbitron font-bold tracking-[0.28em] text-cyan-400 uppercase">Centro de soporte</span>
+    <h1 class="font-orbitron text-3xl sm:text-5xl font-black mt-3">Soporte y resolución de problemas</h1>
+    <p class="text-gray-300 mt-4 text-lg max-w-3xl">Respuestas a incidencias comunes de instalación, actualización y ejecución. Antes de reportar un problema, confirme que está usando la última versión disponible en la web oficial.</p>
+
+    <div class="mt-10 space-y-4">
+      <details class="glass-panel border border-white/10 rounded-2xl p-5" open>
+        <summary class="font-orbitron font-bold cursor-pointer">El juego muestra “Couldn't load project data / .pck file missing” (Linux/Windows)</summary>
+        <p class="text-gray-300 mt-3 text-sm leading-relaxed">Este error aparecía en builds antiguas publicadas por error con el paquete cifrado incompatible. Solución: descargue de nuevo la versión actual desde la web oficial y sustituya el ejecutable antiguo. La build actual es un único archivo y no necesita .pck externo.</p>
+      </details>
+      <details class="glass-panel border border-white/10 rounded-2xl p-5">
+        <summary class="font-orbitron font-bold cursor-pointer">No me aparece el aviso de actualización en móvil</summary>
+        <p class="text-gray-300 mt-3 text-sm leading-relaxed">Si instaló una versión antigua antes del sistema de actualización, esa versión no puede avisarse por sí sola. Descargue e instale manualmente la versión actual una vez. Las versiones actuales consultan el estado oficial y muestran el aviso automáticamente, incluso antes de la apertura de servidores.</p>
+      </details>
+      <details class="glass-panel border border-white/10 rounded-2xl p-5">
+        <summary class="font-orbitron font-bold cursor-pointer">Android no permite instalar el APK</summary>
+        <p class="text-gray-300 mt-3 text-sm leading-relaxed">Active el permiso de instalación para la app desde la que abrió el APK (Chrome/Archivos), compruebe espacio disponible y vuelva a descargar el archivo si se interrumpió. Si ya tenía CyberDash instalado, instalar encima la versión nueva normalmente conserva los datos locales.</p>
+      </details>
+      <details class="glass-panel border border-white/10 rounded-2xl p-5">
+        <summary class="font-orbitron font-bold cursor-pointer">Windows SmartScreen bloquea el ejecutable</summary>
+        <p class="text-gray-300 mt-3 text-sm leading-relaxed">Puede ocurrir con ejecutables independientes. Pulse “Más información” y luego “Ejecutar de todas formas”. Descargue siempre desde la web oficial de CyberDash.</p>
+      </details>
+      <details class="glass-panel border border-white/10 rounded-2xl p-5">
+        <summary class="font-orbitron font-bold cursor-pointer">Linux: “permiso denegado” o no se ejecuta</summary>
+        <p class="text-gray-300 mt-3 text-sm leading-relaxed">Asigne permiso de ejecución con <code class="text-cyan-300">chmod +x CyberDash-NeonOverdrive-v1.0.0-linux-x86_64</code> y ejecútelo desde terminal o con doble clic tras habilitar “Permitir ejecutar como programa”.</p>
+      </details>
+      <details class="glass-panel border border-white/10 rounded-2xl p-5">
+        <summary class="font-orbitron font-bold cursor-pointer">El juego dice que los servidores están cerrados</summary>
+        <p class="text-gray-300 mt-3 text-sm leading-relaxed">El acceso online está programado para el 13 de diciembre de 2026 a las 00:00 (CET). Las descargas sí están disponibles antes. Cuando llegue la hora, las versiones actuales se abrirán automáticamente.</p>
+      </details>
+    </div>
+
+    <div class="mt-10 glass-panel panel-cut border border-cyan-400/20 p-6">
+      <h2 class="font-orbitron font-bold text-lg text-cyan-300">Datos útiles para un reporte</h2>
+      <ul class="mt-3 text-sm text-gray-300 space-y-2 list-disc list-inside">
+        <li>Plataforma (Android/Windows/Linux) y versión del sistema.</li>
+        <li>Versión del juego mostrada en pantalla.</li>
+        <li>Qué estabas haciendo cuando ocurrió el problema.</li>
+        <li>Captura de pantalla o mensaje exacto del error.</li>
+      </ul>
+    </div>
+  </main>
+  <footer class="border-t border-white/10 bg-black/30 py-8 mt-8"><div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400"><div class="font-orbitron font-bold text-white">CYBER<span class="text-pink-500">DASH</span> <span class="text-gray-500">© 15M 2026</span></div><div class="flex gap-4"><a href="privacy.html" class="hover:text-cyan-300">Privacidad</a><a href="terms.html" class="hover:text-cyan-300">Términos</a></div></div></footer>
+</body>
+</html>
