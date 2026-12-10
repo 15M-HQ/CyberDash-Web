@@ -234,14 +234,14 @@
         const LAUNCH_CONFIG = {
             RELEASE_DATE: "2026-12-13T00:00:00+01:00",
             LABEL_TEXT: "13 DICIEMBRE 2026 · 00:00 CET",
-            PHASE_BADGE: "DESCARGAS ABIERTAS AHORA • ONLINE 13 DIC 00:00"
+            PHASE_BADGE: "ONLINE 13 DIC 00:00 CET"
         };
 
         const DOWNLOAD_LINKS = {
             android_apk: "https://cyberdash-15m.vercel.app/downloads/CyberDash-NeonOverdrive-v1.0.0-android.apk",
             pc_linux: "https://cyberdash-15m.vercel.app/downloads/CyberDash-NeonOverdrive-v1.0.0-linux-x86_64",
             pc_windows: "https://cyberdash-15m.vercel.app/downloads/CyberDash-NeonOverdrive-v1.0.0-win64.exe",
-            version: "v1.0.5 • DESCARGAS ABIERTAS YA • ONLINE 13 DIC 00:00 CET"
+            version: "v1.0.6 • ONLINE 13 DIC 00:00 CET"
         };
 
         // Debe coincidir con CyberDash/supabase_config.json.
@@ -327,13 +327,13 @@
                 Domina una autopista cibernética de <span class="text-cyan-300 font-bold">5 carriles</span> a máxima velocidad. Esquiva obstáculos de neón, desbloquea las <span class="text-pink-400 font-bold">5 naves</span>, potencia tu arsenal y desafía al <span class="text-yellow-300 font-bold">Acorazado Omega</span> con guardado en la nube para PC y Android.
             </p>
 
-            <!-- Consola de lanzamiento: descargas abiertas, online el 13 dic -->
+            <!-- Consola de lanzamiento: online el 13 dic -->
             <div class="launch-console w-full max-w-2xl mb-9 px-5 py-6 sm:px-8 sm:py-7">
                 <div class="relative z-10 flex flex-wrap items-center justify-center gap-2 font-orbitron text-[10px] sm:text-xs tracking-widest uppercase">
                     <span class="status-pulse shrink-0"></span>
-                    <span id="console-kicker" class="text-cyan-300 font-bold">DESCARGAS ABIERTAS AHORA</span>
+                    <span id="console-kicker" class="text-cyan-300 font-bold">LANZAMIENTO PROGRAMADO</span>
                     <span class="text-white/20 mx-1 hidden sm:inline">/</span>
-                    <span id="console-version" class="text-white/55">v1.0.5</span>
+                    <span id="console-version" class="text-white/55">v1.0.6</span>
                 </div>
 
                 <div class="relative z-10 mt-5 text-center">
@@ -632,10 +632,10 @@
         <!-- ===================================================== -->
         <section id="descargas" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-t border-white/10">
             <div class="text-center mb-10">
-                <span class="text-xs font-orbitron font-bold tracking-widest text-emerald-400 uppercase">DISPONIBLES AHORA • v1.0.5</span>
+                <span class="text-xs font-orbitron font-bold tracking-widest text-emerald-400 uppercase">v1.0.6</span>
                 <h2 class="font-orbitron text-3xl sm:text-4xl font-black text-white mt-1">DESCARGAS Y CONTROLES</h2>
-                <p id="build-version-label" class="text-sm text-cyan-400 font-orbitron mt-2">DESCARGAS ABIERTAS YA • ONLINE 13 DIC 00:00 CET</p>
-                <p class="text-xs text-gray-400 mt-2 max-w-2xl mx-auto">Descarga oficial para Android, Windows y Linux. Las descargas están disponibles ahora; el acceso online y el guardado en la nube se habilitarán el 13 de diciembre de 2026 a las 00:00 (CET).</p>
+                <p id="build-version-label" class="text-sm text-cyan-400 font-orbitron mt-2">ONLINE 13 DIC 00:00 CET</p>
+                <p class="text-xs text-gray-400 mt-2 max-w-2xl mx-auto">Descarga oficial para Android, Windows y Linux. El acceso online y el guardado en la nube se habilitarán el 13 de diciembre de 2026 a las 00:00 (CET).</p>
             </div>
 
             <!-- Tarjetas de Plataformas -->
@@ -770,7 +770,7 @@
             </div>
             <div>
                 <div class="font-orbitron text-xs font-bold tracking-widest text-white mb-3">LANZAMIENTO</div>
-                <p class="text-xs leading-relaxed">Apertura online: 13 de diciembre de 2026, 00:00 (CET). Las descargas están disponibles antes del lanzamiento.</p>
+                <p class="text-xs leading-relaxed">Apertura online: 13 de diciembre de 2026, 00:00 (CET).</p>
                 <button id="btn-testers-access" type="button" class="mt-4 text-[10px] uppercase tracking-[0.2em] text-gray-500 hover:text-pink-400 transition flex items-center gap-1.5 opacity-70 hover:opacity-100">
                     <i class="ph-bold ph-lock-key text-xs"></i> Acceso testers
                 </button>
@@ -778,7 +778,7 @@
         </div>
         <div class="max-w-6xl mx-auto px-4 sm:px-6 mt-8 pt-5 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-gray-500">
             <div>© 15M 2026. Todos los derechos reservados.</div>
-            <div>CyberDash: Neon Overdrive • Build oficial v1.0.5</div>
+            <div>CyberDash: Neon Overdrive • Build oficial v1.0.6</div>
         </div>
     </footer>
 
@@ -944,7 +944,7 @@
         document.getElementById('release-date-label').textContent = LAUNCH_CONFIG.LABEL_TEXT;
         document.getElementById('phase-badge-text').textContent = LAUNCH_CONFIG.PHASE_BADGE;
 
-        // El estado del gate se lee de status.json. Las descargas están abiertas
+        // El estado del gate se lee de status.json.
         // siempre; servers_open solo controla el acceso a servidores del juego.
         async function applyLaunchStatus() {
             let status = null;
@@ -961,7 +961,7 @@
             document.getElementById('console-version').textContent = 'v' + version;
             document.getElementById('phase-badge-text').textContent = serversOpen
                 ? '¡LANZAMIENTO ACTIVO • SERVIDORES ABIERTOS!'
-                : 'DESCARGAS ABIERTAS AHORA • ONLINE 13 DIC';
+                : 'ONLINE 13 DIC 00:00 CET';
 
             document.getElementById('countdown-live-banner').classList.toggle('hidden', !serversOpen);
             document.getElementById('countdown-subline').textContent = serversOpen
