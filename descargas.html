@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberDash 15M · Descargas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/cyberdash.css">
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a href="index.html" class="logo"><span class="logo-mark">15</span><span>CYBER<b>DASH</b> / 15M</span></a>
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="tienda.html">Tienda</a>
+      <a href="hangar.html">Mi hangar</a>
+      <a href="descargas.html" class="active">Descargas</a>
+      <a href="support.html">Soporte</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="btn ghost" id="authBtn">Acceder</button>
+      <a class="btn cyan" href="#descargas">Descargar juego</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <section class="page-hero">
+      <span class="crumb"><a href="index.html">Inicio</a> / Descargas</span>
+      <h1>Descargas oficiales.</h1>
+      <p>Builds públicas v1.0.0 alojadas en GitHub Releases. Los enlaces apuntan directamente a los archivos de la release.</p>
+    </section>
+
+    <section id="descargas" class="downloads">
+      <div class="sec-head">
+        <div><span class="eyebrow">GitHub Releases</span><h2 class="big">Elige tu plataforma.</h2></div>
+        <p>Android, Windows y Linux. Sin intermediarios: descarga desde la release oficial.</p>
+      </div>
+      <div class="download-grid">
+        <article class="dl-card" style="--accent:#d8ff57">
+          <div class="dl-icon">APK</div>
+          <h3>Android</h3>
+          <p>Instala el APK firmado directamente en tu móvil o tableta.</p>
+          <div class="dl-meta">APK · 31 MB · v1.0.0</div>
+          <a class="btn cyan" href="https://github.com/15M-HQ/CyberDash-Web/releases/download/v1.0.0/CyberDash-NeonOverdrive-v1.0.0-android.apk">DESCARGAR APK</a>
+        </article>
+        <article class="dl-card" style="--accent:#3ce8ff">
+          <div class="dl-icon">WIN</div>
+          <h3>Windows</h3>
+          <p>Ejecutable de 64 bits. Descomprime y juega sin instalación.</p>
+          <div class="dl-meta">EXE · 112 MB · v1.0.0</div>
+          <a class="btn cyan" href="https://github.com/15M-HQ/CyberDash-Web/releases/download/v1.0.0/CyberDash-NeonOverdrive-v1.0.0-win64.exe">DESCARGAR EXE</a>
+        </article>
+        <article class="dl-card" style="--accent:#ff2f87">
+          <div class="dl-icon">LNX</div>
+          <h3>Linux</h3>
+          <p>Binario x86_64 listo para ejecutar con permisos de ejecución.</p>
+          <div class="dl-meta">BIN · 76 MB · v1.0.0</div>
+          <a class="btn cyan" href="https://github.com/15M-HQ/CyberDash-Web/releases/download/v1.0.0/CyberDash-NeonOverdrive-v1.0.0-linux-x86_64">DESCARGAR LINUX</a>
+        </article>
+      </div>
+      <div class="release-note">
+        <span><b>¿Todas las versiones?</b> Histórico completo de builds públicas en GitHub Releases.</span>
+        <a href="https://github.com/15M-HQ/CyberDash-Web/releases" target="_blank" rel="noopener">Ver releases →</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><strong>CYBERDASH: NEON OVERDRIVE</strong> · © 15M 2026</div>
+    <div><a href="privacy.html">Privacidad</a> · <a href="terms.html">Términos</a> · <a href="support.html">Soporte</a></div>
+  </div>
+</footer>
+
+<div class="modal" id="authModal">
+  <div class="modal-card">
+    <button class="modal-close" id="authClose" aria-label="Cerrar">×</button>
+    <div class="modal-head">
+      <span class="eyebrow">Cuenta 15M</span>
+      <h3>Acceso piloto</h3>
+    </div>
+    <p>Usa la misma cuenta que en el juego.</p>
+    <div class="modal-body">
+      <input id="email" type="email" placeholder="tu@correo.com" autocomplete="email">
+      <input id="password" type="password" placeholder="Contraseña" autocomplete="current-password">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+        <button class="btn cyan" id="loginBtn" style="flex:1">ENTRAR</button>
+        <button class="btn ghost" id="signupBtn" style="flex:1">CREAR CUENTA</button>
+      </div>
+      <div class="status" id="authStatus">Introduce tu correo y contraseña.</div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/cyberdash.js" defer></script>
+</body>
+</html>
