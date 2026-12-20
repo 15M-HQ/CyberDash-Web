@@ -1,13 +1,13 @@
 {
   "servers_open": true,
   "launch_timestamp": 1797116400,
-  "message": "GLOBAL LAUNCH: DECEMBER 13, 2026",
-  "latest_version": "10.0",
+  "message": "CYBERDASH ESTÁ EN LÍNEA · VERSIÓN 10.1",
+  "latest_version": "10.1",
   "min_version": "1.0.1",
   "download_urls": {
-    "android": "https://github.com/15M-HQ/CyberDash-Web/releases/download/v10.0/CyberDash-NeonOverdrive-v10.0-android.apk",
-    "windows": "https://github.com/15M-HQ/CyberDash-Web/releases/download/v10.0/CyberDash-NeonOverdrive-v10.0-win64.exe",
-    "linux": "https://github.com/15M-HQ/CyberDash-Web/releases/download/v10.0/CyberDash-NeonOverdrive-v10.0-linux-x86_64"
+    "android": "https://github.com/15M-HQ/CyberDash-Web/releases/download/v10.1/CyberDash-NeonOverdrive-v10.1-android.apk",
+    "windows": "https://github.com/15M-HQ/CyberDash-Web/releases/download/v10.1/CyberDash-NeonOverdrive-v10.1-win64.exe",
+    "linux": "https://github.com/15M-HQ/CyberDash-Web/releases/download/v10.1/CyberDash-NeonOverdrive-v10.1-linux-x86_64"
   },
   "active_event": {
     "id": "none",
